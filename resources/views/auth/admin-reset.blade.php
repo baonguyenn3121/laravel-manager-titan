@@ -1,0 +1,60 @@
+@extends('layouts.auth')
+@section('title')
+Quản lý Payment
+@endsection
+
+@section('content')
+
+  <!-- Page -->
+  <div class="autentication-bg">
+
+    <div class="container-lg">
+      <div class="row justify-content-center authentication authentication-basic align-items-center h-100">
+        <div class="col-xxl-4 col-xl-5 col-lg-5 col-md-6 col-sm-8 col-12">
+          <div class="my-4 d-flex justify-content-center">
+            <a href="#">
+              <img src="{{asset('assets/images/brand-logos/light-logo.png')}}" width="150" height="100" alt="logo">
+            </a>
+          </div>
+          <div class="card custom-card">
+            <div class="card-body p-5">
+              <p class="h5 fw-semibold mb-2 text-center">Quên mật khẩu admin</p>
+              <p class="mb-4 text-muted op-7 fw-normal text-center">Vui lòng nhập đầy đủ thông tin dưới đây !</p>
+              @include('shared.alert')
+              <form id="reset-form" class="mb-5" action="{{route('reset_pass_admin')}}" method="POST">
+                @csrf
+                <div class="row gy-3">
+                  <div class="col-xl-12">
+                    <label for="signin-username" class="form-label text-default">Tên đăng nhập</label>
+                    <input type="text" name="username" class="form-control form-control-lg" id="signin-username" value="{{old('username')}}" placeholder="username" autofocus tabindex="1">
+                  </div>
+
+                  {{-- <div class="col-xl-12">
+                    <img src="{{captcha_src()}}" id="captchaImage">
+                    <button type="button" class="btn btn-primary" id="refreshCaptcha" data-captcha-src="{{captcha_src()}}">
+                      <i class="bi bi-arrow-repeat"></i>
+                    </button>
+                  </div>
+
+                  <div class="col-xl-12 mb-2">
+                    <label for="signup-captcha" class="form-label text-default">Mã xác thực</label>
+                    <input type="text" name="captcha" class="form-control form-control-lg" id="signup-captcha"
+                      placeholder="&#xb7;&#xb7;&#xb7;&#xb7;" tabindex="3">
+                  </div> --}}
+
+                  <div class="col-xl-12 d-grid mt-2">
+                    <button type="submit" class="btn btn-lg btn-primary">Lấy lại mật khẩu</button>
+                  </div>
+                </div>
+                <div class="text-center">
+                  <p class="text-muted mt-3">Bạn đã có tài khoản chưa? <a href="{{route('signin')}}" class="text-primary">Đăng nhập</a></p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+@endsection
